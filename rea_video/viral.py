@@ -152,13 +152,22 @@ def audit_breakdown(
     music = audio.get("music") or {}
     beats = list(music.get("beats") or audio.get("beats") or [])
     bpm = music.get("bpm") or audio.get("bpm")
-    sfx = list(audio.get("sfx") or audio.get("events") or [])
+    raw_sfx = audio.get("sfx") or audio.get("events") or []
+    if isinstance(raw_sfx, dict):
+        sfx = list(raw_sfx.get("events") or raw_sfx.get("candidates") or raw_sfx.get("items") or [])
+    elif isinstance(raw_sfx, list):
+        sfx = raw_sfx
+    else:
+        sfx = []
 
     # 1. Hook audit (0 - 3.0s)
     hook_shots = [sh for sh in shots if float(sh.get("start", 0.0)) < 3.0]
     hook_cuts = max(0, len(hook_shots) - 1)
     hook_has_text = any(c["t0"] <= 1.8 for c in cues)
-    hook_has_sfx = any(float(e.get("t", e.get("start", 99.0)) or 99.0) <= 3.0 for e in sfx)
+    hook_has_sfx = any(
+        isinstance(e, dict) and float(e.get("t", e.get("start", e.get("time", 99.0))) or 99.0) <= 3.0
+        for e in sfx
+    )
     hook_motion = max((_shot_motion_score(sh) for sh in hook_shots), default=0.0)
     hook_first_dur = float(hook_shots[0].get("duration", duration)) if hook_shots else duration
 
@@ -407,3 +416,4 @@ def run_viral_audit(
     md_path = out_dir / "VIRAL_REMAKE.md"
     md_path.write_text(render_viral_markdown(audit), encoding="utf-8")
     return audit, json_path, md_path
+
