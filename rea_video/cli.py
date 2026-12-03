@@ -450,6 +450,35 @@ def cmd_memory(args) -> int:
     return 0
 
 
+def cmd_viral_audit(args) -> int:
+    from .viral import run_viral_audit
+
+    out = Path(args.out_dir)
+    audit, json_path, md_path = run_viral_audit(
+        out, platform=args.platform, topic=args.topic or "", lang_code=args.lang,
+    )
+    print(json.dumps({
+        "out": str(out),
+        "hook_score": audit["hook_audit"]["score"],
+        "hook_grade": audit["hook_audit"]["grade"],
+        "cuts_per_min": audit["pacing"]["cuts_per_min"],
+        "dropoff_risks": len(audit["pacing"]["dropoff_risks"]),
+        "viral_json": str(json_path),
+        "viral_md": str(md_path),
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_export_edit(args) -> int:
+    from .export_edit import export_edit_bundle
+
+    out = Path(args.out_dir)
+    dest = Path(args.out) if args.out else None
+    written = export_edit_bundle(out, fmt=args.format, dest_dir=dest)
+    print(json.dumps({"out": str(out), "exported": written}, ensure_ascii=False, indent=2))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="rea-video", description="逆向拆解视频：逐镜头判断实拍 / AI 生成 / 代码渲染 / 混合，并生成复刻方案")
     ap.add_argument("-v", "--verbose", action="store_true")
@@ -592,6 +621,19 @@ def main(argv: list[str] | None = None) -> int:
     me.add_argument("--export-labels", metavar="YAML")
     me.set_defaults(func=cmd_memory)
 
+    va = sub.add_parser("viral-audit", help="短视频留存诊断 + 逐镜头复刻蓝图 (TikTok / Reels / Shorts)")
+    va.add_argument("out_dir", help="decompose 的输出目录（含 breakdown.json）")
+    va.add_argument("--platform", default="all", choices=["tiktok", "reels", "shorts", "all"], help="目标发布平台")
+    va.add_argument("--topic", default="", help="复刻的新主题，用于预填逐镜台词位")
+    va.add_argument("--lang", choices=LANGS, help="输出语言：zh / en / vi（默认沿用 breakdown.json）")
+    va.set_defaults(func=cmd_viral_audit)
+
+    ex = sub.add_parser("export-edit", help="导出标准剪辑工程文件：SRT 字幕、CMX 3600 EDL、Remotion JSON、FFmpeg 切片脚本")
+    ex.add_argument("out_dir", help="decompose 的输出目录（含 breakdown.json）")
+    ex.add_argument("--format", default="all", choices=["all", "srt", "edl", "remotion", "ffmpeg"], help="导出格式（默认全部）")
+    ex.add_argument("-o", "--out", help="导出目录（默认 <out_dir>/edit_export）")
+    ex.set_defaults(func=cmd_export_edit)
+
     for sp in sub.choices.values():  # also accept `rea-video decompose x.mp4 --env-file ...`
         sp.add_argument("--env-file", default=argparse.SUPPRESS, help=argparse.SUPPRESS)
 
@@ -605,8 +647,9 @@ def main(argv: list[str] | None = None) -> int:
     except MediaError as exc:  # missing ffmpeg / unreadable video: one line, not a traceback
         hint = ""
         if "not found on PATH" in str(exc):
-            hint = T("\n安装 ffmpeg：macOS `brew install ffmpeg`，Ubuntu/Debian `sudo apt install ffmpeg`",
-                     "\ninstall ffmpeg: macOS `brew install ffmpeg`, Ubuntu/Debian `sudo apt install ffmpeg`")
+            hint = T("\n安装 ffmpeg：Windows `winget install Gyan.FFmpeg`，macOS `brew install ffmpeg`，Ubuntu/Debian `sudo apt install ffmpeg`",
+                     "\ninstall ffmpeg: Windows `winget install Gyan.FFmpeg`, macOS `brew install ffmpeg`, Ubuntu/Debian `sudo apt install ffmpeg`",
+                     "\nCài ffmpeg: Windows `winget install Gyan.FFmpeg`, macOS `brew install ffmpeg`, Ubuntu/Debian `sudo apt install ffmpeg`")
         print(f"rea-video: {exc}{hint}", file=sys.stderr)
         if args.verbose:
             raise

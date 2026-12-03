@@ -57,9 +57,22 @@ LABEL_ZH = LangDict({
     "anim_2d": "2D animation",
     "stop_motion": "stop motion",
     "film_footage": "film / TV footage",
+}, vi={
+    "live_action": "quay thực tế (live-action)",
+    "ai_video": "video AI tạo sinh",
+    "avatar": "MC ảo / AI avatar",
+    "cg_3d": "đồ họa 3D (CG)",
+    "code_render": "render bằng code / template",
+    "screen_capture": "quay màn hình / ảnh chụp",
+    "still_motion": "ảnh tĩnh + hiệu ứng pan/zoom",
+    "static_hold": "khung hình tĩnh",
+    "anim_2d": "hoạt hình 2D",
+    "stop_motion": "hoạt hình stop-motion",
+    "film_footage": "trích đoạn phim / TV",
 })
 IMAGE_SOURCE_ZH = LangDict({"ai_image": "AI 生成图", "photo": "真实照片", "graphic": "设计/渲染图形", "screenshot": "截图", "unknown": "未知"},
-                           en={"ai_image": "AI-generated image", "photo": "photo", "graphic": "designed / rendered graphic", "screenshot": "screenshot", "unknown": "unknown"})
+                           en={"ai_image": "AI-generated image", "photo": "photo", "graphic": "designed / rendered graphic", "screenshot": "screenshot", "unknown": "unknown"},
+                           vi={"ai_image": "ảnh AI tạo", "photo": "ảnh chụp thật", "graphic": "đồ họa thiết kế", "screenshot": "ảnh chụp màn hình", "unknown": "chưa rõ"})
 # how much to trust the deterministic layer per label (VLM weight is 1.0)
 DET_WEIGHT = {"static_hold": 1.6, "still_motion": 1.4, "code_render": 1.0, "screen_capture": 0.6,
               "cg_3d": 0.5, "live_action": 0.6, "ai_video": 0.6, "avatar": 0.4, "anim_2d": 0.3, "stop_motion": 0.3,

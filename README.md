@@ -30,6 +30,19 @@ Left: a TikTok ad shot on a phone. Right: an AI remake with another product. rea
 
 </div>
 
+## Fork Enhancements (`hungdaimedia-gif/rea-video`)
+
+- **Vietnamese language support (`--lang vi`):** Native Vietnamese shot labels, storyboard labels, and Windows Unicode font rendering (`Segoe UI` / `Arial`).
+- **Viral Short-Form Retention Audit & Remake Blueprint (`rea-video viral-audit`):** Deterministic 0–3s Hook score, pacing & drop-off risk detector, beat-sync ratio, and shot-by-shot TikTok / Instagram Reels / YouTube Shorts remake tables (`VIRAL_REMAKE.md` + `viral_audit.json`).
+- **Standard NLE & Automation Export (`rea-video export-edit`):** One-command export to `subtitles.srt`, CMX 3600 `timeline.edl` (DaVinci Resolve / Premiere Pro / CapCut), `remotion_blueprint.json`, and FFmpeg shot-splitting scripts (`cut_shots.ps1` / `cut_shots.sh`).
+- **Windows-first Setup:** Includes `scripts/install_skill.ps1` and `winget install Gyan.FFmpeg` guidance.
+
+```bash
+rea-video decompose ref.mp4 -o out/ref --lang vi
+rea-video viral-audit out/ref --platform all --lang vi --topic "Your new video topic"
+rea-video export-edit out/ref --format all
+```
+
 ## Quick start
 
 rea-video is built for AI agents. In Claude Code, Codex or any agent that can run commands, say:

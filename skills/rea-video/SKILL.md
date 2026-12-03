@@ -118,3 +118,16 @@ rea-video summary out/ref/breakdown.json      # 用并入后的结果写回复
 - 不要把用户的真实素材写成"可用 AI 生成"。
 - 不要把元数据缺失当成"不是 AI"的证据，平台转码常会清除元数据。
 - 不要在用户确认之前调用付费生成。
+
+## 5. Short-Form Viral Audit & NLE Export (Fork Upgrades)
+
+- **Vietnamese report support (`--lang vi`):** `rea-video decompose ref.mp4 -o out/ref --lang vi`
+- **Viral retention audit & remake blueprint** (0–3s hook score, pacing, drop-off risk zones, shot-by-shot TikTok/Reels/Shorts remake table):
+  ```bash
+  rea-video viral-audit out/ref --platform all --lang vi --topic "Chủ đề video mới của bạn"
+  ```
+  Outputs `out/ref/VIRAL_REMAKE.md` and `out/ref/viral_audit.json` (deterministic, zero API cost).
+- **Export standard NLE & automation files** (`subtitles.srt`, CMX 3600 `timeline.edl` for DaVinci Resolve/Premiere/CapCut, `remotion_blueprint.json`, `cut_shots.ps1` & `cut_shots.sh`):
+  ```bash
+  rea-video export-edit out/ref --format all
+  ```

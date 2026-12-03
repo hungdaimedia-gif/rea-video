@@ -25,11 +25,16 @@ LABEL_SHORT = LangDict({
     "live_action": "Live action", "ai_video": "AI video", "avatar": "Avatar", "cg_3d": "3D render", "code_render": "Code render",
     "screen_capture": "Screen cap", "still_motion": "Pan/zoom", "static_hold": "Still", "anim_2d": "2D anim",
     "stop_motion": "Stop motion", "film_footage": "Film clip",
+}, vi={
+    "live_action": "Quay thật", "ai_video": "Video AI", "avatar": "Avatar AI", "cg_3d": "3D", "code_render": "Code/UI",
+    "screen_capture": "Màn hình", "still_motion": "Pan/Zoom", "static_hold": "Ảnh tĩnh", "anim_2d": "2D",
+    "stop_motion": "Stop-motion", "film_footage": "Phim",
 })
 _FONT_CANDIDATES = [
     "/System/Library/Fonts/PingFang.ttc", "/System/Library/Fonts/STHeiti Medium.ttc", "/System/Library/Fonts/STHeiti Light.ttc", "/System/Library/Fonts/Hiragino Sans GB.ttc",
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
     "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/msyh.ttc",
 ]
 
 
